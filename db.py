@@ -120,3 +120,18 @@ def add_expense(load_id, expense_type, expense_amount, expense_date, expense_not
             "VALUES (%s, %s, %s, %s, %s)",
             (load_id, expense_type, expense_amount , expense_date, expense_notes),
         )
+
+def get_load(load_number):
+    with psycopg.connect(url) as conn:
+        row = conn.execute(
+            """
+            SELECT loads.load_number, loads.pickup_date, loads.origin, loads.destination,
+                   loads.rate, COALESCE(brokers.broker_name, 'No broker linked'),
+                   COALESCE(brokers.mc_number, '-')
+            FROM loads
+            LEFT JOIN brokers ON loads.broker_id = brokers.id
+            WHERE loads.load_number = %s
+            """,
+            (load_number,),
+        ).fetchone()
+    return row

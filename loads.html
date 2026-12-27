@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+    <title>Load Tracker</title>
+</head>
+<body>
+    <h1>Past Loads</h1>
+    {% if loads %}
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Load #</th>
+            <th>Date</th>
+            <th>Route</th>
+            <th>Rate</th>
+            <th>Broker</th>
+            <th>MC</th>
+        </tr>
+        {% for load in loads %}
+        <tr>
+            <td>{{ load[0] }}</td>
+            <td>{{ load[1] }}</td>
+            <td>{{ load[2] }} to {{ load[3] }}</td>
+            <td>${{ "{:,.2f}".format(load[4]) }}</td>
+            <td>{{ load[5] }}</td>
+            <td>{{ load[6] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No loads yet.</p>
+    {% endif %}
+    <p><a href="/">Back</a></p>
+</body>
+</html>

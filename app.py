@@ -1,6 +1,6 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, abort
 
-from db import view_loads
+from db import view_loads,get_load
 
 app = Flask(__name__)
 
@@ -14,6 +14,13 @@ def home():
 def loads():
     rows = view_loads()
     return render_template("loads.html", loads=rows)
+
+@app.route("/loads/<number>")
+def load(number):
+    row = get_load(number)
+    if row is None:
+        abort(404, description=f"There is no load {number}.")
+    return f"Load {row[0]}: {row[2]} to {row[3]}"
 
 
 if __name__ == "__main__":
